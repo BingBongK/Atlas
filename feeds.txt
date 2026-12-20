@@ -1,0 +1,15 @@
+BBC|Europe|https://feeds.bbci.co.uk/news/world/rss.xml
+Al Jazeera|Middle East|https://www.aljazeera.com/xml/rss/all.xml
+CNA|Asia|https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml
+DW|Europe|https://rss.dw.com/rdf/rss-en-world
+NPR|North America|https://feeds.npr.org/1004/rss.xml
+ABC Australia|Oceania|https://www.abc.net.au/news/feed/51120/rss.xml
+The Hindu|Asia|https://www.thehindu.com/news/international/feeder/default.rss
+Africanews|Africa|https://www.africanews.com/feed/rss
+France 24|Europe|https://www.france24.com/en/rss
+UN News|Global|https://news.un.org/feed/subscribe/en/news/all/rss.xml
+Agência Brasil|South America|https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml
+Reuters|Europe|https://news.google.com/rss/search?q=site%3Areuters.com+when%3A1d&hl=en-US&gl=US&ceid=US:en
+AP News|North America|https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A1d&hl=en-US&gl=US&ceid=US:en
+AFP|Europe|https://news.google.com/rss/search?q=site%3Aafp.com+when%3A1d&hl=en-US&gl=US&ceid=US:en
+NHK|Asia|https://news.google.com/rss/search?q=site%3Anhk.or.jp+when%3A1d&hl=en-US&gl=US&ceid=US:en

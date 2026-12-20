@@ -1,0 +1,1 @@
+# Enter one exact HTTPS host per line only where automated reading is permitted.

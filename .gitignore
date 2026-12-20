@@ -1,0 +1,14 @@
+*.html
+*.zip
+*.tmp
+*.log
+*.xml
+.env
+.env.*
+*.pem
+*.key
+secrets*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

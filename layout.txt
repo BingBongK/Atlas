@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas · Daily Brief</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:24px 5%;background:#f8f7f1;color:#132d2c;font:16px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:3px solid;padding-bottom:14px}b{font: bold 42px Georgia;letter-spacing:-2px}svg{vertical-align:-4px;margin-right:9px}small,.tag,time{font: bold 11px/1.6 system-ui;text-transform:uppercase;letter-spacing:1.35px}time{color:#516361}h1,h2{font:normal clamp(27px,3vw,38px)/1.1 Georgia;margin:12px 0;letter-spacing:-.6px}h1{font-size:clamp(40px,5vw,62px);letter-spacing:-1.8px}p{margin:12px 0;color:#40504e}aside{background:#123936;color:white;padding:24px 28px;margin:24px 0;border-radius:4px}aside small{color:#c8e490}ol{margin:12px 0 0;padding-left:24px}li{padding:4px}a{color:inherit;text-underline-offset:4px}li a{text-decoration:none;font:21px Georgia}a:hover{text-decoration:underline}nav{padding:16px 0;border-bottom:1px solid}button,input,select{background:transparent;border:1px solid #a6b1a9;color:inherit;padding:9px 12px;border-radius:5px;font:14px system-ui;max-width:100%}button,summary,select{cursor:pointer}button.active,button:hover{background:#123936;color:white}.tag,summary{color:#a13f23}article{padding:28px 0;border-bottom:1px solid #b8bdb5;scroll-margin:16px}article p{max-width:78ch;font:18px/1.55 Georgia}summary{font-weight:600;font-size:14px}details{margin:14px 0}section{padding:14px 18px;background:#edece4;margin-top:8px;border-left:3px solid #79977c}section p{font:16px/1.5 system-ui}footer{padding:20px 0;font-size:14px}#status{font-size:14px} @media(max-width:650px){body{padding:16px}aside{padding:18px}nav{justify-content:flex-start}input{width:100%}}
+</style>
+<header><b><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#a13f23" stroke-width="1.7"><circle cx="20" cy="20" r="18"/><ellipse cx="20" cy="20" rx="9" ry="18"/><path d="M2 20H38M5 10Q20 16 35 10M5 30Q20 24 35 30"/></svg>Atlas</b><small>World news &nbsp; / &nbsp; Daily brief</small><time id="date"></time></header>
+<style>
+body{max-width:1170px}nav{position:sticky;top:0;background:#f8f7f1;z-index:1}article{scroll-margin:95px}article p{font-size:20px;max-width:76ch}section p{font:16px/1.5 system-ui}aside{background:linear-gradient(112deg,#0c3531,#204e47)}aside a{display:inline-block;line-height:1.3}li::marker{color:#c8e490;font-weight:bold}.notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px dotted #a5b1aa;margin:18px 0;padding-top:16px}.notes p{font:16px/1.5 system-ui;margin:5px 0}#status{font-weight:600}.refs{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.refs a{color:#14645a}#health{font-size:14px} @media(max-width:650px){.notes{grid-template-columns:1fr;gap:10px}nav{position:static}article{scroll-margin:10px}article p{font-size:18px}}
+</style>
+<p id="status"></p>
+<details><summary>Sources and selection</summary><p id="method"></p><p>The window covers publication times. Events can be older. A publisher may rely on another outlet or the same witness. Links let you inspect the underlying reports. Coverage is mostly in English and can miss local events.</p><div id="health"></div></details>
+<aside><small>In brief &nbsp; / &nbsp; Three to know</small><ol id="toplist"></ol></aside>
+<nav><div><button id="brief" class="active">Briefing</button> <button id="all">All reports</button></div><select id="source" aria-label="Publisher"><option value="">All publishers</option></select><input type="search" placeholder="Search the edition" aria-label="Search the edition" id="query"></nav>
+<main></main><footer>Atlas &nbsp; / &nbsp; Personal edition &nbsp; · &nbsp; <a href="#">Back to top ↑</a></footer>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const stamp=t=>new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC';
+const rows=data.events.flatMap(g=>g.reports),names=[...new Set(rows.map(r=>r.name))].sort();
+el('date').textContent=stamp(data.at);
+el('status').textContent=data.mode+'   ·   '+rows.length+' reports   ·   '+names.length+' publishers   ·   Previous 24 hours'+(Date.now()-data.at>86400000?'   ·   Archive':'');
+el('method').textContent=(data.curated?'This snapshot prioritises public consequences and regional range. Each summary draws on the linked reporting. The rolling edition uses a separate automatic ranking.':'Atlas groups similar headline words and favours recent coverage, public impact keywords and a range of publisher regions. It discounts repeated lead publishers and combines matching wire credits or near-identical headlines when scoring. Matches are approximate. AI drafts use RSS excerpts only and can contain errors.')+' Window starts '+stamp(data.at-86400000)+'.';
+el('health').textContent=data.status+' · '+[...new Set([...data.sources,...names])].sort().map(n=>n+' ('+rows.filter(r=>r.name===n).length+')').join(' · ');
+for(const n of names)el('source').add(new Option(n,n));
+let full=false;
+function link(r){return '<a target="_blank" rel="noopener noreferrer" href="'+e(r.url)+'">'+e(r.name)+' ↗</a>'}
+function render(){
+ const q=el('query').value.trim().toLowerCase(),src=el('source').value;
+ const input=full?rows.map(r=>({title:r.title,reports:[r]})):data.events;
+ const list=input.filter(g=>(!src||g.reports.some(r=>r.name===src))&&JSON.stringify([g.title,g.summary,g.why,g.limit,g.reports.map(r=>[r.title,r.desc,r.name])]).toLowerCase().includes(q)).slice(0,full?Infinity:10);
+ el('brief').classList.toggle('active',!full);el('all').classList.toggle('active',full);
+ document.querySelector('aside').hidden=!!(src||q||full);
+ el('toplist').innerHTML=list.slice(0,3).map((g,i)=>'<li><a href="#s'+i+'">'+e(g.title)+'</a></li>').join('');
+ document.querySelector('main').innerHTML=list.map((g,i)=>{
+ const r=g.reports[0],h=i?'h2':'h1',kind=g.area|| (g.summary?'AI draft':r.desc?'Publisher excerpt':'Headline only');
+ const details=g.reports.map(a=>'<section>'+link(a)+' · '+e(a.via)+' · '+stamp(a.time)+'<p><strong>'+e(a.title)+'</strong></p>'+e(a.desc)+'</section>').join('');
+ return '<article id="s'+i+'"><div class="line"><span class="tag">'+String(i+1).padStart(2,'0')+' &nbsp; / &nbsp; '+e(kind)+'</span><time>'+stamp(Math.max(...g.reports.map(a=>a.time)))+'</time></div><'+h+'>'+e(g.title)+'</'+h+'><p>'+e(g.summary||r.desc)+'</p>'+
+ (g.why?'<div class="notes"><div><small>Why it matters</small><p>'+e(g.why)+'</p></div><div><small class="tag">What remains open</small><p>'+e(g.limit)+'</p></div></div>':'')+
+ '<div class="refs">'+g.reports.map(link).join('')+(g.context?link({name:g.label,url:g.context}):'')+'</div>'+
+ (g.reports.length>1?'<details><summary>Compare '+g.reports.length+' reports</summary>'+details+'</details>':'<small>Single report · '+e(r.via)+'</small>')+'</article>'
+ }).join('')||'<p>No matching reports. Try another search or publisher.</p>'
+}
+el('brief').onclick=()=>{full=false;render()};el('all').onclick=()=>{full=true;render()};el('query').oninput=el('source').onchange=render;render()
+</script></html>
