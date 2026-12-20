@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const context = vm.createContext({});
+vm.runInContext(fs.readFileSync(__dirname + '/../apps-script/Code.gs','utf8'),context);
+const a={name:'A',url:'https://example.org/a',time:1,title:'Floods close major bridges in Brazil'};
+const b={name:'B',url:'https://example.org/b',time:2,title:'Brazil floods close major bridges'};
+const c={name:'C',url:'https://example.org/c',time:3,title:'Japan announces election results'};
+const groups=context.groupAtlas_([a,b,c,b]);
+assert.equal(groups.length,2);
+assert.equal(groups[0].names.size,2);
+assert.equal(groups[0].rows.length,2);
+assert.equal(groups[0].rows[0].name,'B');
+console.log('Atlas grouping passed');

@@ -59,3 +59,7 @@ pwsh -NoProfile -File ./update.ps1 -Quiet
 The collector in update.ps1 calls events.ps1 to group and rank reports.
 The renderer embeds the results in layout.txt to produce Daily Brief.html.
 Generated editions stay local. Keep credentials out of the tracked feed list.
+
+## Google Apps Script
+
+[Run the cloud collection preview](apps-script/README.md) separately from the Windows app.
