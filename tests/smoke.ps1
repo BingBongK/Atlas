@@ -1,7 +1,7 @@
 #Requires -Version 7
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-. "$root/events.ps1"
+. "$root/src/events.ps1"
 
 $rows = foreach ($n in 'A','B','C') {
     [pscustomobject]@{
@@ -17,8 +17,9 @@ if ($groups.Count -ne 1 -or $groups[0].distinct -ne 1 -or $groups[0].reports.Cou
 
 $dir = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ("atlas-" + [guid]::NewGuid()))).FullName
 try {
-    foreach ($name in 'update.ps1','events.ps1','layout.txt','article-domains.txt') {
-        Copy-Item -LiteralPath "$root/$name" -Destination $dir
+    [void](New-Item -ItemType Directory -Path "$dir/src")
+    foreach ($name in 'update.ps1','src/update.ps1','src/events.ps1','src/layout.txt','article-domains.txt') {
+        Copy-Item -LiteralPath "$root/$name" -Destination "$dir/$name"
     }
     $file = "$dir/Daily Brief.html"
     'Previous edition' | Set-Content $file
@@ -38,9 +39,10 @@ try {
     if ($html -notmatch 'Sample flood report' -or $html -match '__DATA__') { throw 'Partial refresh failed.' }
     'Passed wire grouping, failed refresh and partial refresh tests.'
 } finally {
-    foreach ($name in 'update.ps1','events.ps1','layout.txt','article-domains.txt','Daily Brief.html','feeds.txt','Sample.xml') {
+    foreach ($name in 'update.ps1','src/update.ps1','src/events.ps1','src/layout.txt','article-domains.txt','Daily Brief.html','feeds.txt','Sample.xml') {
         $path = Join-Path $dir $name
         if (Test-Path -LiteralPath $path) { [IO.File]::Delete($path) }
     }
+    if (Test-Path -LiteralPath "$dir/src") { [IO.Directory]::Delete("$dir/src") }
     [IO.Directory]::Delete($dir)
 }

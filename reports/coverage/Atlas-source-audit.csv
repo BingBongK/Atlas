@@ -1,0 +1,16 @@
+Publisher,Feed route,Description chars 1,Description chars 2,Description chars 3,Page chars 1,Page chars 2,Page chars 3,Pages at least 1000 chars,Method and caveats
+BBC,Direct,92,87,114,6389,3070,2580,3,Article paragraphs
+Al Jazeera,Direct,94,114,116,1583,0,1902,2,Main paragraphs
+CNA,Direct,156,229,132,3409,10394,5996,3,Article paragraphs
+DW,Direct,200,208,209,6011,7106,6657,3,Article paragraphs. Structured body also present
+NPR,Direct,122,190,187,,,,0,Three timeouts with 6 second limit. Encoded RSS fields 122 / 228 / 187
+ABC Australia,Direct,219,97,146,3760,1423,2704,3,Article paragraphs
+The Hindu,Direct,144,106,161,4684,5523,4983,3,Structured articleBody field
+Africanews,Direct,159,138,142,1114,1153,1577,3,Largest article block
+France 24,Direct,332,390,349,582,4443,2989,2,Main paragraphs
+UN News,Direct,307,208,246,5934,3177,3128,3,Main paragraphs
+Agência Brasil,Direct,3016,1028,4419,2777,798,3870,2,Main paragraphs. All three RSS descriptions exceed 1000 characters
+Reuters,Google News,0,0,0,,,,0,Google wrappers only. Three independent direct URLs returned HTTP 401
+AP News,Google News,0,0,0,2663,3488,3493,3,Google wrappers only. Main paragraphs from three independent direct URLs
+AFP,Google News,0,0,0,,,,0,Google wrappers only. Three independent public AFP.com URLs returned HTTP 403
+NHK,Google News,0,0,0,101,84,,0,Google wrappers only. Two independent Japanese URLs returned leads and one older NHK World page timed out

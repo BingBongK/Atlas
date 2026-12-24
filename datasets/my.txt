@@ -1,0 +1,21 @@
+English|The Star|thestar.com.my|https://www.thestar.com.my/rss/news/nation
+English|Malay Mail|malaymail.com|https://www.malaymail.com/feed/rss/malaysia
+English|Free Malaysia Today|freemalaysiatoday.com|https://www.freemalaysiatoday.com/feed/
+English|Malaysiakini|malaysiakini.com|https://www.malaysiakini.com/en/news.rss
+English|Bernama|bernama.com|https://www.bernama.com/en/rssfeed.php
+English|The Borneo Post|theborneopost.com|https://www.theborneopost.com/feed/
+Malay|Berita Harian|bharian.com.my|https://www.bharian.com.my/feed
+Malay|Harian Metro|hmetro.com.my|https://www.hmetro.com.my/feed
+Malay|Utusan Malaysia|utusan.com.my|https://www.utusan.com.my/feed/
+Malay|Kosmo!|kosmo.com.my|https://www.kosmo.com.my/feed/
+Malay|Sinar Harian|sinarharian.com.my|https://www.sinarharian.com.my/rss
+Malay|MalaysiaGazette|malaysiagazette.com|https://malaysiagazette.com/feed/
+Chinese|Sin Chew Daily|sinchew.com.my|https://www.sinchew.com.my/feed/
+Chinese|China Press|chinapress.com.my|https://www.chinapress.com.my/feed/
+Chinese|Oriental Daily|orientaldaily.com.my|https://www.orientaldaily.com.my/news/feed
+Chinese|Nanyang Siang Pau|enanyang.my|https://www.enanyang.my/feed
+Tamil|Malaysia Nanban|malaysiananban.com.my|https://malaysiananban.com.my/feed/
+Tamil|Makkal Osai|makkalosai.com.my|https://makkalosai.com.my/feed/
+Tamil|Vanakkam Malaysia|vanakkammalaysia.com.my|https://vanakkammalaysia.com.my/feed/
+Tamil|Tamil Malar|tamilmalar.my|https://www.tamilmalar.my/feed/
+Tamil|Malaysia Kini Tamil|semparuthi.com|https://www.semparuthi.com/feed/

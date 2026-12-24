@@ -44,11 +44,35 @@ Page extracts are excluded from AI. No subscription or access controls are bypas
 
 ## Development
 
+| Location | Contents |
+| --- | --- |
+| [src](src/) | Windows collector, ranking logic and HTML template |
+| [apps-script](apps-script/) | Google Apps Script collection and email job |
+| [analysis](analysis/README.md) | Event grouping, verification, scoring and Python tests |
+| [notebooks](notebooks/) | Synthetic model check and portable benchmark replay |
+| [datasets](datasets/README.md) | Feed lists and instructions for private data |
+| [benchmarks](benchmarks/README.md) | Malaysia coverage and Pahang experiments |
+| [reports](reports/README.md) | Results, source links and review outcomes |
+| [tests](tests/) | Windows smoke test and Apps Script grouping test |
+| [tools](tools/) | Malaysia coverage test and private archive builder |
+
+The root update.ps1 forwards existing scheduled tasks to the collector in src.
+Refresh.cmd, Test-Currents.cmd and the two local configuration files still
+work from the repository root. The Python research pipeline runs separately
+from the daily email job.
+
 Run the offline smoke test from the repository root with PowerShell 7.
 
 ~~~powershell
 pwsh -NoProfile -File ./tests/smoke.ps1
+node tests/cloud.cjs
+python -B -m unittest discover -s analysis
+pwsh -NoProfile -File ./Test-Currents.ps1 -SelfTest
+pwsh -NoProfile -File ./tools/Test-Malaysia.ps1 -TestOnly
 ~~~
+
+Use Node.js and Python 3.10+ for the JavaScript and Python tests. These
+checks work in a fresh clone without article data, model downloads or keys.
 
 Run a live refresh without opening the browser.
 
@@ -56,8 +80,8 @@ Run a live refresh without opening the browser.
 pwsh -NoProfile -File ./update.ps1 -Quiet
 ~~~
 
-The collector in update.ps1 calls events.ps1 to group and rank reports.
-The renderer embeds the results in layout.txt to produce Daily Brief.html.
+The collector in src/update.ps1 calls src/events.ps1 to group and rank reports.
+The renderer embeds the results in src/layout.txt to produce Daily Brief.html.
 Generated editions stay local. Keep credentials out of the tracked feed list.
 
 ## Google Apps Script

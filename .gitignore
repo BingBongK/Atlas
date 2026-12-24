@@ -14,3 +14,23 @@ secrets*
 Thumbs.db
 .clasp.json
 .clasprc.json
+
+# Local editions, article excerpts, scratch scripts and model files
+/archives/
+/datasets/private/
+/datasets/history/
+/reports/private/
+/tools/Malaysia-Currents.csv
+/models/
+*.npy
+*.npz
+*.onnx
+*.safetensors
+*.pt
+*.bin
+*.py[cod]
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+credentials*.json
+client_secret*.json

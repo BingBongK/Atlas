@@ -1,0 +1,19 @@
+Language,Source,HTTP,FeedItems,Last24h,Last24hAtLeast1000Chars,FutureTimestamp,Undated,MedianCharsAll,Feed
+English,Malay Mail,200,50,50,46,0,0,1903,https://www.malaymail.com/feed/rss/malaysia
+English,Free Malaysia Today,200,50,50,44,0,0,1816.5,https://www.freemalaysiatoday.com/feed/
+English,Bernama,200,10,0,0,0,10,236.5,https://www.bernama.com/en/rssfeed.php
+Malay,Berita Harian,200,50,40,37,10,0,1879,https://www.bharian.com.my/feed
+Malay,Harian Metro,200,51,34,31,17,0,2175,https://www.hmetro.com.my/feed
+Malay,Utusan Malaysia,200,10,10,9,0,0,2551.5,https://www.utusan.com.my/feed/
+Malay,Kosmo!,200,10,10,9,0,0,1382.5,https://www.kosmo.com.my/feed/
+Malay,Bernama,500,,,,,,,https://www.bernama.com/bm/rssfeed.php
+Chinese,Oriental Daily,200,100,100,0,0,0,253,https://www.orientaldaily.com.my/feeds/rss
+Chinese,Bernama,200,10,0,0,0,10,0,https://www.bernama.com/man/rssfeed.php
+Tamil,Makkal Osai,200,10,10,10,0,0,1696,https://makkalosai.com.my/feed/
+Tamil,Vanakkam Malaysia,200,10,0,0,0,0,1431.5,https://vanakkammalaysia.com.my/feed/
+Chinese,Sin Chew Daily,404,,,,,,,https://www.sinchew.com.my/feed/
+Chinese,Kwong Wah,403,,,,,,,https://www.kwongwah.com.my/feed/
+Chinese,See Hua Daily,403,,,,,,,https://news.seehua.com/feed/
+English,The Borneo Post,403,,,,,,,https://www.theborneopost.com/feed/
+English,Malaysiakini,404,,,,,,,https://www.malaysiakini.com/en/news.rss
+Malay,MalaysiaGazette,403,,,,,,,https://malaysiagazette.com/feed/
